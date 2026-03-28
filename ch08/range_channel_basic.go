@@ -1,0 +1,17 @@
+package main
+import (
+    "fmt"
+)
+
+ch := make(chan int, 10)
+go func() {
+    for i := 0; i < 100; i++ {
+        ch <- i
+    }
+    close(ch)
+}()
+
+for v := range ch {
+    fmt.Println(v)
+}
+
